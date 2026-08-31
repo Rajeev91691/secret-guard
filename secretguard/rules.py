@@ -197,6 +197,18 @@ RULES = [
         description="MongoDB connection URI containing credentials.",
     ),
     _r(
+        r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/api/webhooks/\d{17,21}/[a-z0-9_-]{68}",
+        "Discord Webhook URL",
+        severity="high",
+        description="Discord incoming webhook URL.",
+    ),
+    _r(
+        r"\brediss?://[^:\s/]*:[^@\s/]+@(?:[A-Za-z0-9.-]+|\[[0-9a-f:]+\])(?::\d+)?(?:/[^\s]*)?",
+        "Redis Connection URI",
+        severity="high",
+        description="Redis connection URI containing credentials.",
+    ),
+    _r(
         r"sk-[0-9a-fA-F]{32,}",
         "Generic Secret Key",
         severity="medium",

@@ -241,6 +241,28 @@ class RuleDetectionTest(unittest.TestCase):
             rule_names("db = mongodb+srv://user:password@cluster.example.com/mydb"),
         )
 
+    def test_discord_webhook_url(self):
+        webhook = "https://discord.com/api/webhooks/123456789012345678/abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-abcd"
+        self.assertIn(
+            "Discord Webhook URL",
+            rule_names(f"url = {webhook}"),
+        )
+        canary = "https://canary.discord.com/api/webhooks/123456789012345678/abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-abcd"
+        self.assertIn(
+            "Discord Webhook URL",
+            rule_names(f"url = {canary}"),
+        )
+
+    def test_redis_connection_uri(self):
+        self.assertIn(
+            "Redis Connection URI",
+            rule_names("db = redis://user:password@localhost:6379"),
+        )
+        self.assertIn(
+            "Redis Connection URI",
+            rule_names("db = rediss://:mypassword@host.domain.com:6380/0"),
+        )
+
     def test_generic_secret_key(self):
         self.assertIn(
             "Generic Secret Key",
